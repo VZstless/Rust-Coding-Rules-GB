@@ -1,0 +1,44 @@
+# 依据 SJ/T XXXXX—XXXX《信息技术 程序设计语言 Rust 编码规则》
+# 本文件只存放 Clippy 的“数据型规则”；启用/禁止哪些 lint 见 Cargo.toml 的 [lints] 段。
+# 规则 7.2 e)/7.3：允许并识别标准要求的文档标签。
+accept-comment-above-attributes = true
+accept-comment-above-statement = true
+
+# 规则 12：标准允许在确认成功或逻辑错误无法继续时使用 unwrap/expect；
+# 生产代码中默认禁止裸 unwrap/expect（见 Cargo.toml），测试可显式放行。
+allow-unwrap-in-tests = false
+allow-expect-in-tests = false
+allow-panic-in-tests = false
+allow-print-in-tests = true
+allow-indexing-slicing-in-tests = false
+
+# 规则 6.1 a)/b)：避免无意义占位名。
+disallowed-names = ["foo", "bar", "baz", "quux"]
+
+# 规则 15.2.6：C 语言不可重入函数应替换为可重入函数或 Rust 安全替代方案。
+disallowed-methods = [
+    # 15.2.6 不可重入 C 函数
+    { path = "libc::localtime", reason = "规则 15.2.6：localtime 不可重入，多线程下存在数据竞争；应使用 localtime_r", replacement = "libc::localtime_r", allow-invalid = true },
+    { path = "libc::gmtime", reason = "规则 15.2.6：gmtime 不可重入；应使用 gmtime_r", replacement = "libc::gmtime_r", allow-invalid = true },
+    { path = "libc::strtok", reason = "规则 15.2.6：strtok 不可重入；应使用 strtok_r 或 Rust 字符串方法", allow-invalid = true },
+    { path = "libc::strerror", reason = "规则 15.2.6：strerror 不可重入；应使用 strerror_r", replacement = "libc::strerror_r", allow-invalid = true },
+    { path = "libc::asctime", reason = "规则 15.2.6：asctime 不可重入；应使用 asctime_r", replacement = "libc::asctime_r", allow-invalid = true },
+    { path = "libc::ctime", reason = "规则 15.2.6：ctime 不可重入；应使用 ctime_r", replacement = "libc::ctime_r", allow-invalid = true },
+    { path = "libc::setlocale", reason = "规则 15.2.6：setlocale 不可重入，宜使用 Rust 安全替代方案", allow-invalid = true },
+    { path = "libc::localeconv", reason = "规则 15.2.6：localeconv 不可重入，宜使用 Rust 安全替代方案", allow-invalid = true },
+    { path = "libc::syslog", reason = "规则 15.2.6：syslog 不可重入，宜使用 Rust 日志设施", allow-invalid = true },
+    { path = "libc::getlogin", reason = "规则 15.2.6：getlogin 不可重入，宜使用 Rust 安全替代方案", allow-invalid = true },
+    # 15.2.7 缺乏边界检查的 C 缓冲区函数
+    { path = "libc::strcat", reason = "规则 15.2.7：strcat 无边界检查，应使用 Rust 字符串拼接或先校验边界", allow-invalid = true },
+    { path = "libc::strcpy", reason = "规则 15.2.7：strcpy 无边界检查，应使用 copy_from_slice/clone_from_slice", allow-invalid = true },
+    { path = "libc::sprintf", reason = "规则 15.2.7：sprintf 无边界检查，应使用 format! 或 snprintf 并校验边界", allow-invalid = true },
+    # 15.3.3 异步流程中的阻塞调用
+    { path = "std::thread::sleep", reason = "规则 15.3.3：异步流程中应使用非阻塞函数（如 tokio::time::sleep），避免阻塞执行器线程", replacement = "tokio::time::sleep", allow-invalid = true },
+]
+
+# 规则 8.6 / 15.3.4 等组合型规则由 clippy::redundant_allocation、
+# clippy::mutex_atomic 等 lint 检查，无需在此配置类型黑名单。
+disallowed-types = []
+
+# 规则 14.1 / 15.1.7：宏相关约束由自定义 gb-clippy lint 与 clippy::crate_in_macro_def 检查。
+disallowed-macros = []

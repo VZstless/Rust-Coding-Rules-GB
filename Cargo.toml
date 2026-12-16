@@ -1,0 +1,121 @@
+[package]
+name = "Rust-Coding-Rules-GB"
+version = "0.1.0"
+edition = "2024"
+default-run = "gb-rules"
+description = "SJ/T 信息技术 程序设计语言 Rust 编码规则的 fmt / clippy 规则与测试用例"
+
+[lib]
+name = "rust_coding_rules_gb"
+
+[[bin]]
+name = "gb-rules"
+path = "src/main.rs"
+
+[workspace]
+members = ["gb-proc-macros", "gb-macro-crate"]
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"
+syn = { version = "2", features = ["full", "visit", "extra-traits"] }
+
+[dev-dependencies]
+gb-proc-macros = { path = "gb-proc-macros" }
+gb-macro-crate = { path = "gb-macro-crate" }
+libc = "0.2"
+
+# ---------------------------------------------------------------------------
+# 规则 -> Rustc / Clippy lint 映射（SJ/T XXXXX—XXXX）
+# 生产代码默认 deny；测试中对标准明确允许的写法或反例演示做局部 allow。
+# ---------------------------------------------------------------------------
+[lints.rust]
+# 规则 6.2 标识符命名
+non_snake_case = "deny"
+non_camel_case_types = "deny"
+non_upper_case_globals = "deny"
+# 规则 10.3 / 10.4 / 15.1.4
+unused_must_use = "deny"
+missing_abi = "deny"
+missing_unsafe_on_extern = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unused_unsafe = "deny"
+# 规则 15.1.6 / 15.2.5 / 15.3.1 / 15.4.2
+invalid_reference_casting = "deny"
+improper_ctypes = "deny"
+improper_ctypes_definitions = "deny"
+static_mut_refs = "deny"
+dangling_pointers_from_locals = "deny"
+
+[lints.clippy]
+# 规则 6.4 转换函数命名与所有权语义
+wrong_self_convention = "deny"
+# 规则 7.2 / 7.3 注释与文档
+missing_safety_doc = "deny"
+missing_errors_doc = "deny"
+missing_panics_doc = "deny"
+undocumented_unsafe_blocks = "deny"
+tabs_in_doc_comments = "deny"
+# 规则 8.1.1 常量不得具有内部可变性
+declare_interior_mutable_const = "deny"
+borrow_interior_mutable_const = "deny"
+# 规则 8.1.2 预定义常量
+approx_constant = "deny"
+# 规则 8.2 布尔表达式
+bool_assert_comparison = "deny"
+bool_comparison = "deny"
+# 规则 8.3.1 安全数值转换
+cast_lossless = "deny"
+cast_possible_truncation = "deny"
+cast_possible_wrap = "deny"
+cast_sign_loss = "deny"
+cast_precision_loss = "deny"
+checked_conversions = "deny"
+# 规则 8.3.2 显式数值类型
+default_numeric_fallback = "deny"
+# 规则 8.3.3 整数溢出处理
+arithmetic_side_effects = "deny"
+# 规则 8.4.1 / 8.4.2 数组与切片遍历/下标
+needless_range_loop = "deny"
+indexing_slicing = "deny"
+# 规则 8.5 格式化输出避免递归
+recursive_format_impl = "deny"
+# 规则 8.6 智能指针嵌套
+redundant_allocation = "deny"
+# 规则 9.1 / 9.3 流程控制与表达式
+manual_let_else = "deny"
+precedence = "deny"
+# 规则 10.1 大对象传递
+ptr_arg = "deny"
+large_types_passed_by_value = "deny"
+needless_pass_by_value = "deny"
+# 规则 10.3 must_use
+must_use_candidate = "deny"
+# 规则 11.1 相等/排序/散列一致性
+derived_hash_with_manual_eq = "deny"
+derive_ord_xor_partial_ord = "deny"
+non_canonical_partial_ord_impl = "deny"
+# 规则 11.6 From / Into
+from_over_into = "deny"
+# 规则 12 显式处理 Option / Result
+unwrap_used = "deny"
+expect_used = "deny"
+unwrap_in_result = "deny"
+# 规则 13 避免通配符导入
+wildcard_imports = "deny"
+enum_glob_use = "deny"
+# 规则 14.5 / 14.6 宏导出与 $crate
+crate_in_macro_def = "deny"
+# 规则 15.1.2 / 15.1.3 / 15.1.6 / 15.1.7
+multiple_unsafe_ops_per_block = "deny"
+not_unsafe_ptr_arg_deref = "deny"
+mut_from_ref = "deny"
+macro_metavars_in_unsafe = "deny"
+# 规则 15.2 / 15.3 / 15.4 安全
+disallowed_methods = "deny"
+disallowed_types = "deny"
+non_send_fields_in_send_ty = "deny"
+arc_with_non_send_sync = "deny"
+mutex_atomic = "deny"
+mutex_integer = "deny"
+manual_memcpy = "deny"

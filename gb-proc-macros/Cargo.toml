@@ -1,0 +1,12 @@
+[package]
+name = "gb-proc-macros"
+version = "0.1.0"
+edition = "2024"
+description = "规则 14.1 正例：过程宏私有标识符卫生性演示"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"

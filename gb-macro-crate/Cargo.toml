@@ -1,0 +1,8 @@
+[package]
+name = "gb-macro-crate"
+version = "0.1.0"
+edition = "2024"
+description = "规则 14.5/14.6 正例：跨块包导出并通过 use 导入宏"
+
+[lib]
+name = "gb_macro_crate"

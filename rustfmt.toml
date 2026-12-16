@@ -1,0 +1,58 @@
+# 依据 SJ/T XXXXX—XXXX《信息技术 程序设计语言 Rust 编码规则》
+# 规则 7.1 格式与注释
+edition = "2024"
+unstable_features = true
+
+# 规则 7.1 a) 行宽一般不超过 100 字符
+max_width = 100
+
+# 规则 7.1 e) 使用空格而非制表符缩进
+hard_tabs = false
+tab_spaces = 4
+
+# 规则 7.1 b) 在代码结构边界处换行
+use_small_heuristics = "Default"
+fn_params_layout = "Tall"
+fn_call_width = 60
+attr_fn_like_width = 70
+struct_lit_width = 18
+struct_variant_width = 35
+array_width = 60
+chain_width = 60
+single_line_if_else_max_width = 50
+single_line_let_else_max_width = 50
+where_single_line = false
+
+# 规则 7.1 c) 表达式拆分时续行以运算符开头，并相对前行缩进 4 个空格
+binop_separator = "Front"
+indent_style = "Block"
+
+# 规则 7.1 d) 使用空行对模块、函数等进行逻辑分隔；最多保留一个空行
+blank_lines_lower_bound = 0
+blank_lines_upper_bound = 1
+
+# 规则 7.1 / 通用代码风格
+newline_style = "Unix"
+brace_style = "SameLineWhere"
+control_brace_style = "AlwaysSameLine"
+trailing_comma = "Vertical"
+match_block_trailing_comma = true
+trailing_semicolon = true
+reorder_imports = true
+reorder_modules = true
+merge_derives = true
+remove_nested_parens = true
+use_field_init_shorthand = true
+use_try_shorthand = true
+
+# 规则 7.1 a) / 7.2：注释也遵守 100 列宽度，统一空格缩进
+normalize_comments = true
+wrap_comments = true
+comment_width = 100
+
+# 规则 7.3 / 示例：文档注释中的代码也按本规则格式化
+format_code_in_doc_comments = true
+doc_comment_code_block_width = 100
+
+# 规则 10.4 / 15.2.5：extern 必须显式写出 ABI 标识
+force_explicit_abi = true
